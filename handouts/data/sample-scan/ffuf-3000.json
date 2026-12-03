@@ -1,0 +1,75 @@
+{
+  "commandline": "ffuf -u http://10.20.1.20:3000/FUZZ -w /home/ubuntu/lab/wordlist.txt -t 2 -rate 10 -timeout 10 -ac -of json -o ffuf-3000.json",
+  "time": "2026-12-03T09:02:11Z",
+  "results": [
+    {
+      "input": {"FUZZ": "robots.txt"},
+      "position": 1, "status": 200, "length": 28, "words": 4, "lines": 1,
+      "content-type": "text/plain; charset=UTF-8",
+      "url": "http://10.20.1.20:3000/robots.txt",
+      "host": "10.20.1.20:3000", "duration": 41200000
+    },
+    {
+      "input": {"FUZZ": "ftp"},
+      "position": 2, "status": 200, "length": 11307, "words": 812, "lines": 240,
+      "content-type": "text/html; charset=UTF-8",
+      "url": "http://10.20.1.20:3000/ftp",
+      "host": "10.20.1.20:3000", "duration": 38900000
+    },
+    {
+      "input": {"FUZZ": "metrics"},
+      "position": 3, "status": 200, "length": 26384, "words": 2104, "lines": 310,
+      "content-type": "text/plain; version=0.0.4; charset=utf-8",
+      "url": "http://10.20.1.20:3000/metrics",
+      "host": "10.20.1.20:3000", "duration": 52100000
+    },
+    {
+      "input": {"FUZZ": "encryptionkeys"},
+      "position": 4, "status": 200, "length": 7951, "words": 90, "lines": 12,
+      "content-type": "text/html; charset=UTF-8",
+      "url": "http://10.20.1.20:3000/encryptionkeys",
+      "host": "10.20.1.20:3000", "duration": 44700000
+    },
+    {
+      "input": {"FUZZ": "support/logs"},
+      "position": 5, "status": 200, "length": 8890, "words": 150, "lines": 20,
+      "content-type": "text/html; charset=UTF-8",
+      "url": "http://10.20.1.20:3000/support/logs",
+      "host": "10.20.1.20:3000", "duration": 39500000
+    },
+    {
+      "input": {"FUZZ": "rest/products/search"},
+      "position": 6, "status": 200, "length": 26963, "words": 1980, "lines": 1,
+      "content-type": "application/json; charset=utf-8",
+      "url": "http://10.20.1.20:3000/rest/products/search",
+      "host": "10.20.1.20:3000", "duration": 61300000
+    },
+    {
+      "input": {"FUZZ": "rest/basket"},
+      "position": 7, "status": 401, "length": 972, "words": 61, "lines": 1,
+      "content-type": "application/json; charset=utf-8",
+      "url": "http://10.20.1.20:3000/rest/basket",
+      "host": "10.20.1.20:3000", "duration": 29800000
+    },
+    {
+      "input": {"FUZZ": "api/Challenges"},
+      "position": 8, "status": 200, "length": 69072, "words": 5400, "lines": 1,
+      "content-type": "application/json; charset=utf-8",
+      "url": "http://10.20.1.20:3000/api/Challenges",
+      "host": "10.20.1.20:3000", "duration": 71200000
+    },
+    {
+      "input": {"FUZZ": "rest/admin/application-version"},
+      "position": 9, "status": 200, "length": 29, "words": 1, "lines": 1,
+      "content-type": "application/json; charset=utf-8",
+      "url": "http://10.20.1.20:3000/rest/admin/application-version",
+      "host": "10.20.1.20:3000", "duration": 27400000
+    }
+  ],
+  "config": {
+    "url": "http://10.20.1.20:3000/FUZZ",
+    "rate": 10,
+    "threads": 2,
+    "wordlist": {"FUZZ": "/home/ubuntu/lab/wordlist.txt"}
+  }
+}

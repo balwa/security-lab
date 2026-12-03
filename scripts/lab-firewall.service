@@ -1,0 +1,11 @@
+[Unit]
+Description=Lab container egress block (DOCKER-USER)
+Before=docker.service
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=/opt/lab/docker-user-rules.sh
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,54 @@
+{
+  "commandline": "ffuf -u http://10.20.1.20:5000/FUZZ -w /home/ubuntu/lab/wordlist.txt -t 2 -rate 10 -timeout 10 -ac -of json -o ffuf-5000.json",
+  "time": "2026-12-03T09:05:47Z",
+  "results": [
+    {
+      "input": {"FUZZ": "users/v1"},
+      "position": 1, "status": 200, "length": 382, "words": 12, "lines": 1,
+      "content-type": "application/json",
+      "url": "http://10.20.1.20:5000/users/v1",
+      "host": "10.20.1.20:5000", "duration": 18300000
+    },
+    {
+      "input": {"FUZZ": "users/v1/_debug"},
+      "position": 2, "status": 200, "length": 635, "words": 18, "lines": 1,
+      "content-type": "application/json",
+      "url": "http://10.20.1.20:5000/users/v1/_debug",
+      "host": "10.20.1.20:5000", "duration": 19100000
+    },
+    {
+      "input": {"FUZZ": "books/v1"},
+      "position": 3, "status": 500, "length": 2097, "words": 95, "lines": 40,
+      "content-type": "text/html; charset=utf-8",
+      "url": "http://10.20.1.20:5000/books/v1",
+      "host": "10.20.1.20:5000", "duration": 22400000
+    },
+    {
+      "input": {"FUZZ": "openapi.json"},
+      "position": 4, "status": 200, "length": 29537, "words": 2890, "lines": 1,
+      "content-type": "application/json",
+      "url": "http://10.20.1.20:5000/openapi.json",
+      "host": "10.20.1.20:5000", "duration": 21700000
+    },
+    {
+      "input": {"FUZZ": "ui/"},
+      "position": 5, "status": 200, "length": 1481, "words": 70, "lines": 25,
+      "content-type": "text/html; charset=utf-8",
+      "url": "http://10.20.1.20:5000/ui/",
+      "host": "10.20.1.20:5000", "duration": 17900000
+    },
+    {
+      "input": {"FUZZ": "me"},
+      "position": 6, "status": 401, "length": 119, "words": 9, "lines": 1,
+      "content-type": "application/json",
+      "url": "http://10.20.1.20:5000/me",
+      "host": "10.20.1.20:5000", "duration": 15600000
+    }
+  ],
+  "config": {
+    "url": "http://10.20.1.20:5000/FUZZ",
+    "rate": 10,
+    "threads": 2,
+    "wordlist": {"FUZZ": "/home/ubuntu/lab/wordlist.txt"}
+  }
+}

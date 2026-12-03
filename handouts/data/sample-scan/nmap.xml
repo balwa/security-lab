@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Synthetic fixture for handouts/05-triage.md. Not captured from a real scan. -->
+<!DOCTYPE nmaprun>
+<nmaprun scanner="nmap" args="nmap -Pn -sT -sV -T3 --max-rate 50 -p 22,3000,5000 -oX ports.xml 10.20.1.20" version="7.94">
+<host starttime="1764753600" endtime="1764753605">
+<status state="up" reason="user-set"/>
+<address addr="10.20.1.20" addrtype="ipv4"/>
+<ports>
+<port protocol="tcp" portid="22">
+<state state="open" reason="syn-ack"/>
+<service name="ssh" product="OpenSSH" version="8.9p1 Ubuntu 3ubuntu0.10" ostype="Linux" method="probed" conf="10"/>
+</port>
+<port protocol="tcp" portid="3000">
+<state state="open" reason="syn-ack"/>
+<service name="http" product="Node.js Express framework" method="probed" conf="8"/>
+</port>
+<port protocol="tcp" portid="5000">
+<state state="open" reason="syn-ack"/>
+<service name="http" product="Werkzeug httpd" version="2.2.3" extrainfo="Python 3.11.6" method="probed" conf="10"/>
+</port>
+</ports>
+<times srtt="1234" rttvar="567" to="100000"/>
+</host>
+<runstats>
+<finished time="1764753605" timestr="Thu Dec  3 09:00:05 2026" elapsed="5.12" summary="Nmap done" exit="success"/>
+<hosts up="1" down="0" total="1"/>
+</runstats>
+</nmaprun>

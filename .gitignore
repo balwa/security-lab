@@ -1,0 +1,11 @@
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfvars
+*.tfplan
+*.pem
+*.ppk
+crash.log
+dist/
+__pycache__/
+.DS_Store

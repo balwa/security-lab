@@ -1,0 +1,111 @@
+{
+  "@programName": "ZAP",
+  "@version": "2.15.0",
+  "@generated": "Wed, 3 Dec 2026 09:30:00",
+  "site": [
+    {
+      "@name": "http://localhost:3000",
+      "@host": "localhost",
+      "@port": "3000",
+      "@ssl": "false",
+      "alerts": [
+        {
+          "pluginid": "40018",
+          "alertRef": "40018",
+          "alert": "SQL Injection",
+          "name": "SQL Injection",
+          "riskcode": "3",
+          "confidence": "2",
+          "riskdesc": "High (Medium)",
+          "desc": "SQL injection may be possible.",
+          "instances": [
+            {
+              "uri": "http://localhost:3000/rest/products/search?q=apple%27",
+              "method": "GET",
+              "param": "q",
+              "evidence": "SQLITE_ERROR"
+            }
+          ],
+          "count": "1",
+          "solution": "Use parameterised queries.",
+          "reference": "https://owasp.org/www-community/attacks/SQL_Injection",
+          "cweid": "89",
+          "wascid": "19",
+          "sourceid": "1"
+        },
+        {
+          "pluginid": "10202",
+          "alertRef": "10202",
+          "alert": "Absence of Anti-CSRF Tokens",
+          "name": "Absence of Anti-CSRF Tokens",
+          "riskcode": "1",
+          "confidence": "2",
+          "riskdesc": "Low (Medium)",
+          "desc": "No Anti-CSRF tokens were found in a HTML submission form.",
+          "instances": [
+            {
+              "uri": "http://localhost:3000/#/login",
+              "method": "GET",
+              "param": "",
+              "evidence": ""
+            }
+          ],
+          "count": "1",
+          "solution": "Use anti-CSRF tokens.",
+          "reference": "https://owasp.org/www-community/Cross-Site_Request_Forgery_(CSRF)",
+          "cweid": "352",
+          "wascid": "9",
+          "sourceid": "1"
+        },
+        {
+          "pluginid": "10024",
+          "alertRef": "10024",
+          "alert": "Information Disclosure - Sensitive Information in URL",
+          "name": "Information Disclosure - Sensitive Information in URL",
+          "riskcode": "1",
+          "confidence": "1",
+          "riskdesc": "Low (Low)",
+          "desc": "An operational support path is reachable without authentication.",
+          "instances": [
+            {
+              "uri": "http://localhost:3000/support/logs",
+              "method": "GET",
+              "param": "",
+              "evidence": ""
+            }
+          ],
+          "count": "1",
+          "solution": "Require authentication for operational endpoints.",
+          "reference": "",
+          "cweid": "200",
+          "wascid": "13",
+          "sourceid": "1"
+        },
+        {
+          "pluginid": "90033",
+          "alertRef": "90033",
+          "alert": "Loosely Scoped Cookie",
+          "name": "Loosely Scoped Cookie",
+          "riskcode": "1",
+          "confidence": "1",
+          "riskdesc": "Low (Low)",
+          "desc": "Cookie scope can be unintentionally broadened.",
+          "instances": [
+            {
+              "uri": "http://localhost:3000/",
+              "method": "GET",
+              "param": "token",
+              "evidence": ""
+            }
+          ],
+          "count": "1",
+          "solution": "Restrict cookie scope.",
+          "reference": "",
+          "cweid": "565",
+          "wascid": "15",
+          "sourceid": "1"
+        }
+      ]
+    }
+  ]
+}

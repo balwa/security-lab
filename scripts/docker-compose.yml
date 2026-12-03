@@ -1,0 +1,38 @@
+name: lab
+
+services:
+  juice-shop:
+    image: bkimminich/juice-shop:v20.4.0@sha256:9bbaecc41791f00b002bc65931cc5ff355fbdb941fa72b06558c18dace43197b
+    ports:
+      - "3000:3000"
+    restart: unless-stopped
+    mem_limit: 2g
+    networks: [lab]
+
+  vampi:
+    # The publisher offers only "latest", so the digest is the version pin.
+    image: erev0s/vampi@sha256:0a5a224b6e14ae7da6a6ea265178ff71286ff903aec74adee98f660bb0e4ca12
+    ports:
+      - "5000:5000"
+    environment:
+      vulnerable: "1"
+      tokentimetolive: "3600"
+    restart: unless-stopped
+    mem_limit: 512m
+    networks: [lab]
+    healthcheck:
+      test:
+        - CMD
+        - python
+        - -c
+        - "import urllib.request; urllib.request.urlopen('http://127.0.0.1:5000/', timeout=3)"
+      interval: 10s
+      timeout: 5s
+      retries: 12
+
+networks:
+  lab:
+    driver: bridge
+    driver_opts:
+      # Fixed name so the firewall rules can match it.
+      com.docker.network.bridge.name: br-lab

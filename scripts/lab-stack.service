@@ -1,0 +1,16 @@
+[Unit]
+Description=Lab containers (Juice Shop and VAmPI)
+Requires=docker.service lab-firewall.service
+After=docker.service lab-firewall.service network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+# --pull never: a restart must not depend on Docker Hub being reachable.
+ExecStart=/usr/bin/docker compose -f /opt/lab/docker-compose.yml up -d --wait --wait-timeout 300 --pull never
+ExecStart=/opt/lab/vampi-init.sh
+TimeoutStartSec=420
+
+[Install]
+WantedBy=multi-user.target
