@@ -141,10 +141,6 @@ if anything from `instructor/` would end up inside.
 
 ## Known limitations
 
-- `handouts/data/capture.pcapng` for Challenge 4 is not included in this
-  repository. Generate it once, after deploying your own lab, with
-  `instructor/generate-capture.sh`, then copy it into
-  `handouts/data/capture.pcapng` before building the student bundle.
 - The `DOCKER-USER` firewall rules block containers from opening new outbound
   connections and from reaching the host, but not DNS lookups made through
   Docker's embedded resolver on the host's behalf. This is documented in

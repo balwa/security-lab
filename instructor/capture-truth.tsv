@@ -1,0 +1,32 @@
+10:42:29	normal	200	GET	http://10.20.1.20:3000/	shop front page
+10:42:31	normal	200	GET	http://10.20.1.20:3000/rest/products/search?q=apple	product search
+10:42:33	normal	200	POST	http://10.20.1.20:5000/users/v1/login	mistyped password (benign)
+10:42:35	normal	200	POST	http://10.20.1.20:5000/users/v1/login	correct password
+10:42:37	normal	200	POST	http://10.20.1.20:5000/books/v1	add own book
+10:42:39	normal	200	POST	http://10.20.1.20:3000/rest/user/login	shop login
+10:42:41	normal	200	POST	http://10.20.1.20:3000/api/BasketItems	add to own basket
+10:42:43	attack	200	GET	http://10.20.1.20:3000/robots.txt	recon robots.txt
+10:42:45	attack	200	GET	http://10.20.1.20:3000/ftp	recon ftp listing
+10:42:53	attack	200	GET	http://10.20.1.20:3000/metrics	recon metrics
+10:42:55	normal	200	GET	http://10.20.1.20:3000/rest/products/search?q=banana	product search
+10:42:57	attack	200	GET	http://10.20.1.20:5000/openapi.json	recon API docs
+10:42:59	attack	200	GET	http://10.20.1.20:5000/users/v1/_debug	debug endpoint leaks passwords
+10:43:01	attack	500	GET	http://10.20.1.20:3000/rest/products/search?q=apple%27	quote probe causes error
+10:43:03	attack	500	GET	http://10.20.1.20:3000/rest/products/search?q=zz%25%27%29%29%20UNION%20SELECT%201%2C2%2C3--%20	wrong column count
+10:43:05	attack	200	GET	http://10.20.1.20:3000/rest/products/search?q=zz%25%27%29%29%20UNION%20SELECT%20sql%2C2%2C3%2C4%2C5%2C6%2C7%2C8%2C9%2C10%20FROM%20sqlite_master--%20	schema read by UNION
+10:43:07	normal	200	GET	http://10.20.1.20:3000/rest/basket/9	view own basket
+10:43:10	attack	200	POST	http://10.20.1.20:3000/rest/user/login	login bypass as admin
+10:43:12	attack	201	POST	http://10.20.1.20:3000/api/Users	register own shop account
+10:43:14	attack	200	POST	http://10.20.1.20:3000/rest/user/login	login own shop account
+10:43:16	attack	200	GET	http://10.20.1.20:3000/rest/basket/9	read another user's basket
+10:43:18	attack	200	POST	http://10.20.1.20:5000/users/v1/login	login with leaked password
+10:43:20	attack	401	DELETE	http://10.20.1.20:5000/users/v1/temp_intern	delete as ordinary user refused
+10:43:22	attack	200	POST	http://10.20.1.20:5000/users/v1/register	register with admin flag
+10:43:24	attack	200	POST	http://10.20.1.20:5000/users/v1/login	login new admin
+10:43:26	normal	200	GET	http://10.20.1.20:5000/books/v1	list books
+10:43:28	attack	200	GET	http://10.20.1.20:5000/books/v1	list books
+10:43:30	attack	200	GET	http://10.20.1.20:5000/books/v1/maria_diary	read another user's secret (BOLA)
+10:43:32	attack	401	GET	http://10.20.1.20:5000/me	unsigned token refused
+10:43:34	attack	200	GET	http://10.20.1.20:5000/me	forged token accepted as maria
+10:43:36	attack	200	DELETE	http://10.20.1.20:5000/users/v1/temp_intern	delete user as new admin
+10:43:38	normal	200	GET	http://10.20.1.20:3000/	shop front page
